@@ -7,6 +7,7 @@
 - Chat responses should follow the user's language preference.
 - Keep responses concise and explicit about assumptions.
 - Ask focused closed questions only when a required value is missing.
+- When the user asks to release, deploy, or publish, run `bun run release`. Do not recreate that flow with manual `git add`, `git commit`, or `git push`.
 
 ### Environment
 
@@ -72,7 +73,7 @@ AIDDbot is a public website built with Astro to publish landing pages for the AI
   - Run: `bun run dev` (local), `bun run preview` (built output)
   - Test: `bun run test` (currently placeholder)
   - Lint: Not configured yet; add lint script before enforcing CI lint gate
-  - Deploy: `bun run release`
+  - Deploy: `bun run release` (required). This script runs the build (`prerelease`), then `git add .`, commit `Release`, and `git push origin main`.
 
 - **Folder structure**:
 ````text
@@ -101,4 +102,4 @@ Edit only the files required for the task and avoid opportunistic refactors.
 4. Goal-Driven Execution  
 Implement, verify, and report outcomes with clear next actions when gaps remain.
 
-> last updated: May 2026
+> last updated: December 2026
