@@ -32,7 +32,12 @@ const id = section.title
               (card.cta.link ? (
                 <a href={card.cta.link}>{card.cta.text}</a>
               ) : (
-                <span class="cta-highlight">{card.cta.text}</span>
+                <span
+                  class:list={[
+                    "cta-highlight",
+                    card.cta.text.startsWith("/") && "cta-command",
+                  ]}>{card.cta.text}</span
+                >
               ))}
           </article>
         ))}
@@ -46,6 +51,7 @@ const id = section.title
           <a
             href={section.cta.link}
             role="button"
+            class="outline"
             {...(section.cta.link.startsWith("http")
               ? { target: "_blank", rel: "noopener" }
               : {})}

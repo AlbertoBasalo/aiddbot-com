@@ -7,7 +7,7 @@
   height: var(--ab-mark-size, 40px);
 }
 
-.ab-mark img {
+.ab-mark svg {
   display: block;
   width: var(--ab-mark-size, 40px);
   height: var(--ab-mark-size, 40px);
@@ -23,6 +23,23 @@ html[data-theme="light"] .ab-mark .ab-mark-dark {
 
 html[data-theme="light"] .ab-mark .ab-mark-light {
   display: block;
+}
+
+.ab-mark-cursor,
+.blink-cursor {
+  animation: ab-cursor-blink 1.1s step-end infinite;
+}
+
+@keyframes ab-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .ab-lockup {
@@ -70,9 +87,17 @@ article {
   font-weight: 600;
 }
 
-.cta-highlight {
+.cta-highlight,
+.hero-status {
+  font-family: var(--ab-font-brand);
+  font-weight: 400;
   color: var(--ab-accent);
-  font-weight: 600;
+}
+
+.cta-command {
+  font-family: var(--ab-font-code);
+  font-weight: 500;
+  font-feature-settings: "calt" 1, "liga" 1;
 }
 
 .secondary {

@@ -23,7 +23,7 @@ const { title, subtitle, cta, secondaryCta } = hero;
     (cta || secondaryCta) && (
       <footer class="hero-ctas">
         {cta?.link && (
-          <a role="button" href={cta.link}>
+          <a role="button" class="outline" href={cta.link}>
             {cta.text}
           </a>
         )}
@@ -53,8 +53,6 @@ const { title, subtitle, cta, secondaryCta } = hero;
 
   .hero-status {
     margin: 0;
-    font-weight: 600;
-    color: var(--ab-text);
   }
 
   .hero-ctas {
