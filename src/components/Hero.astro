@@ -1,6 +1,5 @@
 ---
 import BlinkCursor from "@components/BlinkCursor.astro";
-import MatrixText from "@components/MatrixText.astro";
 import type { Cta } from "./Section.types";
 
 export type HeroProps = {
@@ -14,11 +13,11 @@ const { title, subtitle, cta, secondaryCta } = hero;
 ---
 
 <section id="hero" class="container">
-  <header class="">
-    <h1 class="color"><MatrixText text={title} /></h1>
+  <header>
+    <h1>{title}</h1>
   </header>
-  <main class="">
-    <span>{subtitle}</span>
+  <main>
+    <p class="muted">{subtitle}</p>
   </main>
   {
     (cta || secondaryCta) && (
@@ -29,12 +28,12 @@ const { title, subtitle, cta, secondaryCta } = hero;
           </a>
         )}
         {cta && !cta.link && (
-          <h2 class="primary">
+          <p class="hero-status">
             <span>
               {cta.text}
               <BlinkCursor />
             </span>
-          </h2>
+          </p>
         )}
         {secondaryCta?.link && (
           <a role="button" class="outline" href={secondaryCta.link} rel="noopener">
@@ -50,6 +49,12 @@ const { title, subtitle, cta, secondaryCta } = hero;
   #hero > main {
     margin-left: 0;
     padding-left: 0;
+  }
+
+  .hero-status {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ab-text);
   }
 
   .hero-ctas {

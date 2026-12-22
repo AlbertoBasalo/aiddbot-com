@@ -37,22 +37,16 @@ const commandUrl = (name: string) =>
         </tr>
       </thead>
       <tbody>
-        {
-          items.map((command) => (
-            <tr>
-              <th scope="row">
-                <a
-                  href={commandUrl(command.name)}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <code class="skill-name">{command.name}</code>
-                </a>
-              </th>
-              <td>{command.description}</td>
-            </tr>
-          ))
-        }
+        {items.map((command) => (
+          <tr>
+            <th scope="row">
+              <a href={commandUrl(command.name)} target="_blank" rel="noopener">
+                <code class="skill-name">{command.name}</code>
+              </a>
+            </th>
+            <td>{command.description}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -69,7 +63,6 @@ const commandUrl = (name: string) =>
     padding: 0;
     background: transparent !important;
     border: none;
-    backdrop-filter: none;
   }
 
   .skills-table {
@@ -83,16 +76,16 @@ const commandUrl = (name: string) =>
   .skills-table td {
     padding: 0.65rem 0.85rem;
     vertical-align: top;
-    border-bottom: 1px solid var(--ab-glass-border);
+    border-bottom: 1px solid var(--ab-border);
   }
 
   .skills-table thead th {
-    font-family: var(--pico-font-family-sans-serif);
-    font-weight: 500;
+    font-family: var(--ab-font-body);
+    font-weight: 600;
     font-size: 0.85em;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--ab-comment-color);
+    color: var(--ab-muted);
     border-bottom-width: 2px;
   }
 
@@ -102,7 +95,7 @@ const commandUrl = (name: string) =>
   }
 
   .skill-name {
-    font-family: var(--pico-font-family-monospace);
+    font-family: var(--ab-font-code);
     font-size: 0.95em;
     color: var(--pico-primary);
     background: color-mix(in srgb, var(--pico-primary) 10%, transparent);

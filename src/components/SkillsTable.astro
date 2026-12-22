@@ -25,60 +25,29 @@ const skillUrl = (skill: Skill) =>
   `https://github.com/AIDDbot/AIDDbot/tree/main/.agents/skills/${skill.name.replace(/^\//, "")}`;
 ---
 
-{
-  grouped ? (
-    skillGroups.map(({ id, title, subtitle, skills }) => (
-      <section class="skills-group container skills-catalog">
-        <header>
-          <h2 id={id}>{title}</h2>
-          <span>{subtitle}</span>
-        </header>
-        <div class="skills-table-wrap">
-          <table class="skills-table">
-            <thead>
-              <tr>
-                <th scope="col">Skill</th>
-                <th scope="col">What it does</th>
-              </tr>
-            </thead>
-            <tbody>
-              {skills.map((skill) => (
-                <tr>
-                  <th scope="row">
-                    <a href={skillUrl(skill)} target="_blank">
-                      {skill.name}
-                    </a>
-                  </th>
-                  <td>{skill.description}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    ))
-  ) : (
-    <section id="skills-catalog" class="container skills-catalog">
+{grouped ? (
+  skillGroups.map(({ id, title, subtitle, skills }) => (
+    <section class="skills-group container skills-catalog">
       <header>
-        <h2>{SKILLS_SECTION.title}</h2>
-        <span>{SKILLS_SECTION.subtitle}</span>
+        <h2 id={id}>{title}</h2>
+        <span>{subtitle}</span>
       </header>
       <div class="skills-table-wrap">
         <table class="skills-table">
           <thead>
             <tr>
               <th scope="col">Skill</th>
-              <th scope="col">Pipeline</th>
               <th scope="col">What it does</th>
             </tr>
           </thead>
           <tbody>
-            {SKILLS.map((skill) => (
+            {skills.map((skill) => (
               <tr>
                 <th scope="row">
-                  <code class="skill-name">{skill.name}</code>
+                  <a href={skillUrl(skill)} target="_blank">
+                    {skill.name}
+                  </a>
                 </th>
-                <td>{skill.pipeline}</td>
                 <td>{skill.description}</td>
               </tr>
             ))}
@@ -86,8 +55,37 @@ const skillUrl = (skill: Skill) =>
         </table>
       </div>
     </section>
-  )
-}
+  ))
+) : (
+  <section id="skills-catalog" class="container skills-catalog">
+    <header>
+      <h2>{SKILLS_SECTION.title}</h2>
+      <span>{SKILLS_SECTION.subtitle}</span>
+    </header>
+    <div class="skills-table-wrap">
+      <table class="skills-table">
+        <thead>
+          <tr>
+            <th scope="col">Skill</th>
+            <th scope="col">Pipeline</th>
+            <th scope="col">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          {SKILLS.map((skill) => (
+            <tr>
+              <th scope="row">
+                <code class="skill-name">{skill.name}</code>
+              </th>
+              <td>{skill.pipeline}</td>
+              <td>{skill.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
 
 <style>
   .skills-catalog > header {
@@ -104,7 +102,6 @@ const skillUrl = (skill: Skill) =>
     padding: 0;
     background: transparent !important;
     border: none;
-    backdrop-filter: none;
   }
 
   .skills-table {
@@ -118,16 +115,16 @@ const skillUrl = (skill: Skill) =>
   .skills-table td {
     padding: 0.65rem 0.85rem;
     vertical-align: top;
-    border-bottom: 1px solid var(--ab-glass-border);
+    border-bottom: 1px solid var(--ab-border);
   }
 
   .skills-table thead th {
-    font-family: var(--pico-font-family-sans-serif);
-    font-weight: 500;
+    font-family: var(--ab-font-body);
+    font-weight: 600;
     font-size: 0.85em;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--ab-comment-color);
+    color: var(--ab-muted);
     border-bottom-width: 2px;
   }
 
@@ -137,7 +134,7 @@ const skillUrl = (skill: Skill) =>
   }
 
   .skill-name {
-    font-family: var(--pico-font-family-monospace);
+    font-family: var(--ab-font-code);
     font-size: 0.95em;
     color: var(--pico-primary);
     background: color-mix(in srgb, var(--pico-primary) 10%, transparent);

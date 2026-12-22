@@ -4,18 +4,14 @@
   "description": "AI coding agents can generate code. AIDDbot builds software you can trust.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#007700",
-  "theme_color": "#00ff00",
+  "background_color": "#070D19",
+  "theme_color": "#60A5FA",
   "icons": [
     {
-      "src": "./logo_2.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./logo_2.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

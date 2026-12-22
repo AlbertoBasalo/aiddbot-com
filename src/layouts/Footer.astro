@@ -1,4 +1,5 @@
 ---
+import BrandMark from "@components/BrandMark.astro";
 import PrimaryComment from "@components/PrimaryComment.astro";
 import { DOC_NAV } from "@content/docs.nav";
 
@@ -25,7 +26,12 @@ const legalLinks = [
 <footer>
   <main class="grid">
     <section>
-      <h3 class="logo color"><a href="/">AIDDbot</a></h3>
+      <h3>
+        <a href="/" class="ab-lockup" aria-label="AIDDbot home">
+          <BrandMark size={32} />
+          <span class="ab-brand">AIDDbot</span>
+        </a>
+      </h3>
       <h4><PrimaryComment /> Build software you can trust.</h4>
       <ul>
         {
@@ -95,7 +101,17 @@ const legalLinks = [
 
 <style>
   footer {
-    border-top: 1px solid var(--pico-primary);
-    margin-top: 1rem;
+    border-top: 1px solid var(--ab-border);
+    margin-top: 2rem;
+    padding-top: 1rem;
+  }
+
+  footer h3,
+  footer h4 {
+    color: var(--ab-text);
+  }
+
+  footer a:not(.ab-lockup) {
+    color: var(--ab-primary);
   }
 </style>

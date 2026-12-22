@@ -40,14 +40,12 @@ const ROWS: { when: string; youCheck: string }[] = [
         </tr>
       </thead>
       <tbody>
-        {
-          ROWS.map((row) => (
-            <tr>
-              <th scope="row">{row.when}</th>
-              <td>{row.youCheck}</td>
-            </tr>
-          ))
-        }
+        {ROWS.map((row) => (
+          <tr>
+            <th scope="row">{row.when}</th>
+            <td>{row.youCheck}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -70,7 +68,6 @@ const ROWS: { when: string; youCheck: string }[] = [
     padding: 0;
     background: transparent !important;
     border: none;
-    backdrop-filter: none;
   }
 
   .skills-table {
@@ -84,16 +81,16 @@ const ROWS: { when: string; youCheck: string }[] = [
   .skills-table td {
     padding: 0.65rem 0.85rem;
     vertical-align: top;
-    border-bottom: 1px solid var(--ab-glass-border);
+    border-bottom: 1px solid var(--ab-border);
   }
 
   .skills-table thead th {
-    font-family: var(--pico-font-family-sans-serif);
-    font-weight: 500;
+    font-family: var(--ab-font-body);
+    font-weight: 600;
     font-size: 0.85em;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--ab-comment-color);
+    color: var(--ab-muted);
     border-bottom-width: 2px;
   }
 

@@ -1,69 +1,86 @@
-/* custom.css - 2026 Refresh
-  Components & Effects
-*/
+/* Components · identidad 2027 */
 
+.ab-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--ab-mark-size, 40px);
+  height: var(--ab-mark-size, 40px);
+}
+
+.ab-mark img {
+  display: block;
+  width: var(--ab-mark-size, 40px);
+  height: var(--ab-mark-size, 40px);
+}
+
+.ab-mark .ab-mark-light {
+  display: none;
+}
+
+html[data-theme="light"] .ab-mark .ab-mark-dark {
+  display: none;
+}
+
+html[data-theme="light"] .ab-mark .ab-mark-light {
+  display: block;
+}
+
+.ab-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ab-text);
+  text-decoration: none;
+}
+
+.ab-lockup:hover {
+  color: var(--ab-text);
+  text-decoration: none;
+}
+
+.ab-lockup .ab-brand,
 .logo {
-  font-family: var(--pico-font-family-sans-serif);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  font-style: normal;
-  background: var(--ab-gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 12px var(--ab-glow-strong));
+  font-family: var(--ab-font-brand);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ab-text);
 }
 
 .container,
 article {
-  background: var(--ab-glass) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--ab-glass-border);
-  border-radius: var(--pico-border-radius);
-  padding: var(--ab-container-padding) !important;
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-  margin-left: 0rem !important;
-  margin-right: 0rem !important;
+  background: var(--ab-surface);
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius-lg);
+  padding: var(--ab-card-padding) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   max-width: 100%;
-  /* Override PicoCSS breakpoint-based max-width */
-}
-
-/* Hover effect for a "tactile" tech feel */
-article:hover {
-  transform: translateY(-2px);
-  border-color: var(--ab-glow-medium);
-  box-shadow: 0 0 30px var(--ab-glow-soft);
+  box-shadow: none;
 }
 
 .color,
 .colored-headers h2,
 .colored-headers h3,
 .colored-headers h4 {
-  background: var(--pico-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ab-text);
 }
 
 .primary {
-  color: var(--pico-primary);
+  color: var(--ab-primary);
   font-weight: 600;
 }
 
 .cta-highlight {
-  background: var(--ab-gradient-secondary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ab-accent);
   font-weight: 600;
 }
 
 .secondary {
-  background: var(--ab-gradient-secondary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ab-muted);
+}
+
+.muted {
+  color: var(--ab-muted);
 }
 
 .center {
@@ -72,5 +89,9 @@ article:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 6rem 1rem;
+  padding: 3rem 1rem;
+}
+
+blockquote {
+  border-left: 4px solid var(--ab-primary);
 }

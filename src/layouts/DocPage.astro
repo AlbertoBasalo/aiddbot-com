@@ -33,19 +33,17 @@ const tocItems: TocItem[] = entry.data.toc?.length
     <header class="doc-header">
       <h1>{entry.data.title}</h1>
       {entry.data.subtitle && <p class="doc-subtitle">{entry.data.subtitle}</p>}
-      {
-        tocItems.length > 0 && (
-          <nav class="doc-toc" aria-label="Page sections">
-            <ul class="doc-toc-list">
-              {tocItems.map((item) => (
-                <li class="doc-toc-item">
-                  <a href={`#${item.slug}`}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )
-      }
+      {tocItems.length > 0 && (
+        <nav class="doc-toc" aria-label="Page sections">
+          <ul class="doc-toc-list">
+            {tocItems.map((item) => (
+              <li class="doc-toc-item">
+                <a href={`#${item.slug}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
 
     <div class="doc-content">
@@ -65,7 +63,7 @@ const tocItems: TocItem[] = entry.data.toc?.length
   }
 
   .doc-subtitle {
-    color: var(--ab-comment-color);
+    color: var(--ab-muted);
     font-size: 1.05em;
     margin-top: 0.5rem;
     margin-bottom: 0;
@@ -95,23 +93,18 @@ const tocItems: TocItem[] = entry.data.toc?.length
     display: inline-block;
     font-size: 0.85em;
     padding: 0.25em 0.65em;
-    border-radius: 0.25rem;
-    border: 1px solid var(--ab-glass-border);
-    background-color: var(--ab-glass);
-    background-image: none;
-    color: var(--pico-color);
-    -webkit-text-fill-color: currentColor;
-    background-clip: border-box;
-    -webkit-background-clip: border-box;
+    border-radius: var(--ab-radius-sm);
+    border: 1px solid var(--ab-border);
+    background-color: var(--ab-bg);
+    color: var(--ab-text);
     text-decoration: none;
     line-height: 1.4;
     font-weight: 500;
   }
 
   .doc-toc-item a:hover {
-    color: var(--pico-primary);
-    border-color: var(--pico-primary);
-    font-weight: 600;
+    color: var(--ab-primary);
+    border-color: var(--ab-primary);
   }
 
   .doc-content {
