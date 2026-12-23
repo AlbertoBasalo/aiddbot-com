@@ -8,7 +8,7 @@
   "theme_color": "#60A5FA",
   "icons": [
     {
-      "src": "./favicon.svg",
+      "src": "https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

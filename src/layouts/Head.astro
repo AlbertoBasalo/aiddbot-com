@@ -1,8 +1,15 @@
 ---
+import bladesHref from "@sveti/blades?url";
+import customHref from "@styles/custom.css?url";
+import globalHref from "@styles/global.css?url";
+
 interface Props {
   title: string;
   description: string;
 }
+
+const brandTokensHref =
+  "https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css";
 
 const { title, description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -22,8 +29,15 @@ const image = `https://aiddbot.com/abc-og-share.jpg?${new Date().toISOString().s
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/brand/assets/a-mark-dark.svg" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/a-mark-dark.svg"
+  />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#070D19" />
   <meta name="generator" content={Astro.generator} />
@@ -49,4 +63,8 @@ const image = `https://aiddbot.com/abc-og-share.jpg?${new Date().toISOString().s
   <meta name="twitter:title" content={title + " | " + motto} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
+  <link rel="stylesheet" href={bladesHref} />
+  <link rel="stylesheet" href={brandTokensHref} />
+  <link rel="stylesheet" href={customHref} />
+  <link rel="stylesheet" href={globalHref} />
 </head>
