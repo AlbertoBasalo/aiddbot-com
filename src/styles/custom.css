@@ -70,11 +70,18 @@ article {
   font-weight: 600;
 }
 
+.cta-highlight {
+  color: var(--ab-accent);
+}
+
+.hero-status {
+  color: var(--ab-text);
+}
+
 .cta-highlight,
 .hero-status {
   font-family: var(--ab-font-brand);
   font-weight: 400;
-  color: var(--ab-accent);
 }
 
 .cta-command {

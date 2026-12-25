@@ -61,4 +61,18 @@ const { title, subtitle, cta, secondaryCta } = hero;
     gap: 0.75rem;
     align-items: center;
   }
+
+  #hero :global(.blink-cursor) {
+    color: var(--ab-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #hero :global(.blink-cursor) {
+      animation: cursor-blink 1s step-end infinite;
+    }
+  }
+
+  @keyframes cursor-blink {
+    50% { opacity: 0; }
+  }
 </style>
